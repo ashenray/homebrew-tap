@@ -1,10 +1,10 @@
 cask "vesper" do
-  version "1.2.0"
-  sha256 "028ac418312fbb0392068ee1e61e5ddda3d5080b07ab691dbe90a76a18b09918"
+  version "1.3.0"
+  sha256 "6f53721a837a6ca881190b0858040dd52607b031145ed309cdfc74998ca7c930"
 
   url "https://github.com/ashenray/Vesper/releases/download/v#{version}/Vesper-v#{version}-macOS-Universal.dmg"
   name "Vesper"
-  desc "Native, lightweight display controller with hardware DDC/CI, sync, and HiDPI"
+  desc "Native, lightweight display controller with ambient light adaptation, DDC/CI, sync, and HiDPI"
   homepage "https://github.com/ashenray/Vesper"
 
   livecheck do
