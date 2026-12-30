@@ -1,6 +1,6 @@
 cask "veil" do
-  version "1.0.0"
-  sha256 "f5b52e3bc247accfbe03f6a80a0c9ee630adc6cdb58338a3981bfdbe94c82694"
+  version "1.0.1"
+  sha256 "e4f31533885d048491a6d472c9820551fb8c639f7c9693420d57dacc1fac0793"
 
   url "https://github.com/ashenray/Veil/releases/download/v#{version}/Veil-v#{version}-macOS-Universal.dmg"
   name "Veil"
