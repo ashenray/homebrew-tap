@@ -1,6 +1,6 @@
 cask "vesper" do
-  version "1.3.0"
-  sha256 "6f53721a837a6ca881190b0858040dd52607b031145ed309cdfc74998ca7c930"
+  version "1.3.1"
+  sha256 "d3921fc77a081eb93bb1c77ac3eef63191b497add91acf9dff1ad3550b72c56f"
 
   url "https://github.com/ashenray/Vesper/releases/download/v#{version}/Vesper-v#{version}-macOS-Universal.dmg"
   name "Vesper"
@@ -17,6 +17,8 @@ cask "vesper" do
   app "Vesper.app"
 
   zap trash: [
+    "~/Library/Preferences/com.ashenray.vesper.plist",
+    "~/Library/LaunchAgents/com.ashenray.vesper.plist",
     "~/Library/Preferences/com.shen.vesper.plist",
     "~/Library/LaunchAgents/com.shen.vesper.plist",
   ]
