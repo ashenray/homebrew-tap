@@ -1,0 +1,46 @@
+name: Lint Casks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    name: Validate Ruby Syntax & Cask Metadata
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Ruby Syntax & Field Validation
+        run: |
+          for cask in Casks/*.rb; do
+            echo "Checking ${cask}..."
+            ruby -c "${cask}"
+          done
+          python3 - <<'PY'
+          import glob, re
+          for path in sorted(glob.glob("Casks/*.rb")):
+              txt = open(path, encoding="utf-8").read()
+              ver = re.search(r'version\s+"([0-9]+\.[0-9]+\.[0-9]+)"', txt)
+              sha = re.search(r'sha256\s+"([0-9a-f]{64})"', txt)
+              url = re.search(r'url\s+"(https://github\.com/ashenray/[^"]+)"', txt)
+              assert ver, f"Missing semver in {path}"
+              assert sha, f"Missing 64-hex sha256 in {path}"
+              assert url, f"Missing GitHub release URL in {path}"
+              resolved_url = url.group(1).replace("#{version}", ver.group(1))
+              print(f"OK {path}: v{ver.group(1)} ({sha.group(1)[:12]}...) -> {resolved_url}")
+          PY
+
+      - name: Verify Live DMG URL Reachability
+        run: |
+          python3 - <<'PY'
+          import glob, re, subprocess
+          for path in sorted(glob.glob("Casks/*.rb")):
+              txt = open(path, encoding="utf-8").read()
+              ver = re.search(r'version\s+"([^"]+)"', txt).group(1)
+              url = re.search(r'url\s+"([^"]+)"', txt).group(1).replace("#{version}", ver)
+              subprocess.run(["curl", "-fsIL", "--max-time", "15", url], check=True)
+              print("HTTP 200 OK:", url)
+          PY
